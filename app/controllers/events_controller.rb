@@ -14,11 +14,19 @@ class EventsController < ApplicationController
   end
 
   def index
-    @pagination = EventPagination.new params.fetch(:year, Date.current.year).to_i
-    @events =
-      Event.includes(:venue, talks: :speakers)
-           .during(Date.new(@pagination.year))
-           .where("time < ?", Date.current)
-           .order(time: :desc)
+    respond_to do |format|
+      format.html do
+        @pagination = EventPagination.new params.fetch(:year, Date.current.year).to_i
+        @events =
+          Event.includes(:venue, talks: :speakers)
+               .during(Date.new(@pagination.year))
+               .where("time < ?", Date.current)
+               .order(time: :desc)
+      end
+      format.ics do
+        events = Event.where.not(published_at: nil).includes(talks: :speakers).order(time: :asc)
+        send_data EventCalendar.for(events), type: "text/calendar", disposition: "attachment"
+      end
+    end
   end
 end
