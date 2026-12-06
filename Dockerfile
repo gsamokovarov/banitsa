@@ -2,6 +2,10 @@
 
 # Make sure RUBY_VERSION matches the Ruby version in .ruby-version and Gemfile
 ARG RUBY_VERSION=4.0.10
+ARG BUN_VERSION=1.4.5
+
+FROM oven/bun:$BUN_VERSION-slim AS bun
+
 FROM registry.docker.com/library/ruby:$RUBY_VERSION-slim AS base
 
 # Rails app lives here
@@ -20,12 +24,10 @@ FROM base AS build
 
 # Install packages needed to build gems
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y build-essential curl git libvips pkg-config && \
-    curl -fsSL https://deb.nodesource.com/setup_18.x | bash && \
-    curl -fsSL https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add - && \
-    echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list && \
-    apt-get update -qq && \
-    apt-get install --no-install-recommends -y nodejs yarn
+    apt-get install --no-install-recommends -y build-essential git libvips pkg-config
+
+# Install Bun for the JavaScript and CSS builds
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 
 # Install application gems
 COPY Gemfile Gemfile.lock .ruby-version ./
