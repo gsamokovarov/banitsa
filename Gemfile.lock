@@ -130,7 +130,7 @@ GEM
       raabro (~> 1.4)
     globalid (1.4.0)
       activesupport (>= 6.1)
-    hamal (0.1.0)
+    hamal (1.0)
       json
     hashdiff (1.0.1)
     i18n (1.15.2)
