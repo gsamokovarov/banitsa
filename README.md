@@ -11,14 +11,14 @@ Before running Ruby Banitsa on your local macOS machine, you need the following 
 
 ### Ready...
 
-- Ruby 3.2.2
+- Ruby 4.0.10
 - libvps
 - nodejs v18
 - yarn v1
 - SQLite3
 - hivemind
 
-Install Ruby 3.2.2 with `rbenv`, `chruby` or `asdf`. Use [Homebrew](https://brew.sh) for everything else:
+Install Ruby 4.0.10 with `rbenv`, `chruby` or `asdf`. Use [Homebrew](https://brew.sh) for everything else:
 
 ```
 brew install vips yarn hivemind
