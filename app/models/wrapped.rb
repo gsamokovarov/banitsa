@@ -52,6 +52,7 @@ class Wrapped
   ]
 
   ReceiptLine = Data.define(:label, :kilos)
+  Award = Data.define(:speaker, :talk)
   Streak = Data.define(:from, :to) do
     def days = (to - from).to_i
   end
@@ -113,7 +114,14 @@ class Wrapped
 
   def talks_count = talks.size
 
-  def speakers_count = talks.flat_map(&:speakers).uniq.size
+  def speakers = talks.flat_map(&:speakers).uniq
+
+  def speakers_count = speakers.size
+
+  def best_banichar
+    talk = talks.select { it.speakers.any? }.sample
+    Award.new(talk.speakers.sample, talk) if talk
+  end
 
   def official_kilos = events_count * KILOS_PER_EVENT
 

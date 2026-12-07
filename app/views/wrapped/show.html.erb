@@ -1,15 +1,16 @@
 <% wrapped = @wrapped %>
 <% brand = brand_name %>
+<% award = wrapped.best_banichar %>
 
 <% content_for :ogp do %>
   <%= render "ogp",
-        title: "Banitsa Wrapped",
+        title: "Wrapped Banitsa",
         description: "How many kilos of banitsa did we eat in #{wrapped.year}? Unwrap our year, then break off your piece and find your fortune for #{wrapped.fortune_year}.",
         url: wrapped_url,
         image: image_url("wrapped_banner.png") %>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Banitsa Wrapped <%= wrapped.year %> – a broken 3D banitsa, a receipt for way too many kilos of it and a fortune slip">
+  <meta property="og:image:alt" content="Wrapped Banitsa <%= wrapped.year %> – a broken 3D banitsa, a receipt for way too many kilos of it and a fortune slip">
 <% end %>
 
 <div
@@ -35,7 +36,7 @@
   <div class="story" data-wrapped-target="story" data-action="pointerdown->wrapped#press pointerup->wrapped#release pointercancel->wrapped#cancel pointerleave->wrapped#cancel">
     <div class="story__chrome">
       <div class="bars">
-        <% 9.times do %>
+        <% (award ? 10 : 9).times do %>
           <div class="bar" data-wrapped-target="bar">
             <span class="bar__fill" data-action="animationend->wrapped#ended"></span>
           </div>
@@ -52,10 +53,10 @@
 
     <section class="slide slide--intro" data-wrapped-target="slide" data-duration="6500" data-theme="dark">
       <div class="slide__body">
-        <p class="kicker">Your <%= brand %></p>
+        <p class="kicker">Your <%= wrapped.year %></p>
         <h1 class="mega mega--stack">
           <span>Wrapped</span>
-          <span class="mega__year"><%= wrapped.year %></span>
+          <span class="mega__accent">Banitsa</span>
         </h1>
         <div class="banitsa-scene banitsa-scene--spin">
           <%= render "banitsa" %>
@@ -231,6 +232,35 @@
         <p class="aside">Your next talk could be here. <%= mail_to "speak@rubybanitsa.com", "Pitch it →", subject: "#{brand} talk" %></p>
       </div>
     </section>
+
+    <% if award %>
+      <% reel = (wrapped.speakers.map(&:name).shuffle * 4).last(15) << award.speaker.name %>
+      <section class="slide slide--award" data-wrapped-target="slide" data-duration="11000" data-theme="dark" data-celebrate="3400">
+        <div class="slide__body">
+          <p class="kicker">Speaking is not a competition…</p>
+          <h2 class="award-title extrude">…but if it was</h2>
+
+          <%= link_to award.speaker, class: "award", target: "_blank" do %>
+            <span class="award__trophy" aria-hidden="true">🏆</span>
+            <span class="award__label">Best баничар of <%= wrapped.year %></span>
+            <span class="reel" aria-hidden="true">
+              <span class="reel__strip" style="--steps: <%= reel.size - 1 %>">
+                <% reel.each do |name| %>
+                  <span class="reel__name"><%= name %></span>
+                <% end %>
+              </span>
+            </span>
+            <span class="sr-only"><%= award.speaker.name %></span>
+            <span class="award__for">
+              <span class="award__avatar"><%= render "speakers/avatar", speaker: award.speaker %></span>
+              <span>for “<%= award.talk.title %>”</span>
+            </span>
+          <% end %>
+
+          <p class="aside">Prize: one (1) corner piece, non-transferable.</p>
+        </div>
+      </section>
+    <% end %>
 
     <section class="slide slide--genres" data-wrapped-target="slide" data-duration="8000">
       <div class="slide__body">

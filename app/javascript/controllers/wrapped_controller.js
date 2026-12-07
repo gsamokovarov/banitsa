@@ -21,6 +21,7 @@ export default class extends Controller {
     document.removeEventListener("keydown", this.onKeydown);
     document.removeEventListener("visibilitychange", this.onVisibility);
     clearTimeout(this.holdTimer);
+    clearTimeout(this.celebrateTimer);
   }
 
   show(index) {
@@ -51,6 +52,11 @@ export default class extends Controller {
     this.element.classList.toggle("is-last", index === this.slideTargets.length - 1);
     this.pause(false);
     this.countUp(slide);
+
+    clearTimeout(this.celebrateTimer);
+    if (slide.dataset.celebrate) {
+      this.celebrateTimer = setTimeout(() => this.confetti(), Number(slide.dataset.celebrate));
+    }
   }
 
   next() {

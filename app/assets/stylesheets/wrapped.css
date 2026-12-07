@@ -293,7 +293,7 @@
   transform: rotateX(var(--rx)) rotateY(var(--ry));
 }
 .mega--stack span { display: block; }
-.mega__year { font-size: 1.45em; color: var(--gold); }
+.mega__accent { color: var(--gold); }
 
 .mega,
 .extrude {
@@ -880,6 +880,131 @@ a.ring__card:focus-visible span {
 }
 .ring:has(.ring__card:hover, .ring__card:focus-visible) {
   animation-play-state: paused;
+}
+
+.slide--award {
+  color: #fff;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 58%, rgba(255, 236, 180, 0.4), transparent 70%),
+    conic-gradient(from 160deg at 50% -10%, transparent 0 8deg, rgba(255, 236, 180, 0.22) 8deg 32deg, transparent 32deg),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 2.5cqw, transparent 2.5cqw 6cqw),
+    linear-gradient(var(--red-dark), var(--red-deep));
+}
+
+.award-title {
+  font-family: "BT Mono", ui-monospace, monospace;
+  font-size: 13cqw;
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+  color: var(--gold);
+}
+
+.award {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2cqw;
+  margin-top: 6cqw;
+  padding: 9cqw 5cqw 5cqw;
+  color: #000;
+  text-align: center;
+  text-decoration: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55), transparent 40%),
+    var(--gold);
+  border: 3px solid #000;
+  border-radius: 3cqw;
+  box-shadow: 1.6cqw 1.6cqw 0 #000;
+  rotate: -2deg;
+  transition: rotate 0.3s var(--spring), scale 0.3s var(--spring);
+}
+.award:hover,
+.award:focus-visible {
+  rotate: 1deg;
+  scale: 1.03;
+  outline: none;
+}
+
+.award__trophy {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  font-size: 17cqw;
+  line-height: 1;
+  translate: -50% -60%;
+  filter: drop-shadow(1cqw 1cqw 0 rgba(0, 0, 0, 0.4));
+}
+.slide--award.is-active .award__trophy {
+  animation: trophy 1.2s var(--spring) both 3.1s, bob 2.4s ease-in-out infinite 4.3s;
+}
+
+@keyframes trophy {
+  from { opacity: 0; transform: translateY(-30cqw) rotate(-30deg) scale(0.4); }
+}
+
+@keyframes bob {
+  50% { transform: translateY(-1.5cqw) rotate(4deg); }
+}
+
+.award__label {
+  font-size: 0.85em;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reel {
+  display: block;
+  width: 100%;
+  height: 1.2em;
+  overflow: hidden;
+  font-family: "BT Mono", ui-monospace, monospace;
+  font-size: 8.5cqw;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 2cqw;
+  box-shadow: inset 0 0.25em 0.2em -0.15em rgba(0, 0, 0, 0.35), inset 0 -0.25em 0.2em -0.15em rgba(0, 0, 0, 0.35);
+}
+.reel__strip { display: block; }
+.reel__name {
+  display: block;
+  height: 1.2em;
+  padding-inline: 0.3em;
+  overflow: hidden;
+  line-height: 1.2em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.slide--award.is-active .reel__strip {
+  animation: reel 2.6s cubic-bezier(0.12, 0.7, 0.18, 1) both 0.6s;
+}
+
+@keyframes reel {
+  from { transform: translateY(0); filter: blur(1.5px); }
+  70% { filter: blur(0.5px); }
+  to { transform: translateY(calc(-1.2em * var(--steps))); filter: blur(0); }
+}
+
+.award__for {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+}
+.award__avatar {
+  flex: none;
+  width: 13cqw;
+  overflow: hidden;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 50%;
+}
+.slide--award.is-active .award__for {
+  animation: rise 0.8s var(--spring) both 3.3s;
 }
 
 .slide--genres {
