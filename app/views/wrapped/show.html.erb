@@ -217,12 +217,12 @@
 
         <% talks = wrapped.talks.first(12) %>
         <% if talks.any? %>
-          <div class="ring-scene" aria-hidden="true">
+          <div class="ring-scene">
             <div class="ring" style="--n: <%= [talks.size, 6].max %>">
               <% talks.each_with_index do |talk, index| %>
-                <div class="ring__card" style="--i: <%= index %>">
+                <%= link_to event_path(talk.event_id, anchor: dom_id(talk)), class: "ring__card", style: "--i: #{index}", target: "_blank" do %>
                   <span>“<%= talk.title %>”</span>
-                </div>
+                <% end %>
               <% end %>
             </div>
           </div>
