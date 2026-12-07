@@ -108,7 +108,7 @@
   container-type: size;
   perspective: 1400px;
   background: #000;
-  touch-action: manipulation;
+  touch-action: pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
 }

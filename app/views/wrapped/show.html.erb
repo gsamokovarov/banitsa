@@ -33,7 +33,7 @@
 
   <button class="wrapped-arrow wrapped-arrow--prev" data-action="wrapped#prev" aria-label="Previous">←</button>
 
-  <div class="story" data-wrapped-target="story" data-action="pointerdown->wrapped#press pointerup->wrapped#release pointercancel->wrapped#cancel pointerleave->wrapped#cancel">
+  <div class="story" data-wrapped-target="story" data-action="pointerdown->wrapped#press pointermove->wrapped#drag pointerup->wrapped#release pointercancel->wrapped#cancel pointerleave->wrapped#cancel">
     <div class="story__chrome">
       <div class="bars">
         <% (award ? 10 : 9).times do %>

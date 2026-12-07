@@ -110,10 +110,20 @@ export default class extends Controller {
 
     this.pressed = true;
     this.held = false;
+    this.startX = event.clientX;
+    this.startY = event.clientY;
     this.holdTimer = setTimeout(() => {
       this.held = true;
       this.pause(true);
     }, 220);
+  }
+
+  drag(event) {
+    if (!this.pressed || this.held) return;
+
+    if (Math.hypot(event.clientX - this.startX, event.clientY - this.startY) > 10) {
+      clearTimeout(this.holdTimer);
+    }
   }
 
   release(event) {
@@ -121,6 +131,19 @@ export default class extends Controller {
 
     this.pressed = false;
     clearTimeout(this.holdTimer);
+
+    const dx = event.clientX - this.startX;
+    const dy = event.clientY - this.startY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      dx < 0 ? this.next() : this.prev();
+      if (this.held) this.pause(false);
+      return;
+    }
+
+    if (Math.hypot(dx, dy) > 40) {
+      if (this.held) this.pause(false);
+      return;
+    }
 
     if (this.held) {
       this.pause(false);
