@@ -234,7 +234,7 @@
     </section>
 
     <% if award %>
-      <% reel = (wrapped.speakers.map(&:name).shuffle * 4).last(15) << award.speaker.name %>
+      <% reel = (wrapped.speakers - [award.speaker]).shuffle.push(award.speaker).map(&:name) %>
       <section class="slide slide--award" data-wrapped-target="slide" data-duration="11000" data-theme="dark" data-celebrate="3400">
         <div class="slide__body">
           <p class="kicker">Speaking is not a competition…</p>

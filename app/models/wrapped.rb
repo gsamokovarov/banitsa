@@ -119,8 +119,8 @@ class Wrapped
   def speakers_count = speakers.size
 
   def best_banichar
-    talk = talks.select { it.speakers.any? }.sample
-    Award.new(talk.speakers.sample, talk) if talk
+    speaker = speakers.sample
+    Award.new(speaker, talks.find { it.speakers.include?(speaker) }) if speaker
   end
 
   def official_kilos = events_count * KILOS_PER_EVENT
