@@ -1,16 +1,15 @@
 <% wrapped = @wrapped %>
 <% brand = brand_name %>
-<% title "#{wrapped.year} Wrapped" %>
 
 <% content_for :ogp do %>
   <%= render "ogp",
-        title: "#{brand} Wrapped #{wrapped.year} 🥧",
+        title: "Banitsa Wrapped",
         description: "How many kilos of banitsa did we eat in #{wrapped.year}? Unwrap our year, then break off your piece and find your fortune for #{wrapped.fortune_year}.",
         url: wrapped_url,
         image: image_url("wrapped_banner.png") %>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="<%= brand %> Wrapped <%= wrapped.year %> – a 3D banitsa, a receipt for way too many kilos of it and a fortune slip">
+  <meta property="og:image:alt" content="Banitsa Wrapped <%= wrapped.year %> – a broken 3D banitsa, a receipt for way too many kilos of it and a fortune slip">
 <% end %>
 
 <div
