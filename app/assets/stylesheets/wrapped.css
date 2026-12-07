@@ -120,7 +120,7 @@
     aspect-ratio: 9 / 16;
     border: 3px solid #000;
     border-radius: 22px;
-    box-shadow: 12px 12px 0 #000;
+    box-shadow: 12px 12px 0 var(--gold), 12px 12px 0 3px #000;
     transform: rotateX(calc(var(--rx) / 4)) rotateY(calc(var(--ry) / 4));
   }
 }
