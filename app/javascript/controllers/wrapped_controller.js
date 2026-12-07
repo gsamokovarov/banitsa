@@ -229,7 +229,7 @@ export default class extends Controller {
     while (index === this.fortuneValue) index = Math.floor(Math.random() * count);
     this.fortuneValue = index;
 
-    const [text, emoji] = this.fortunesValue[index];
+    const { text, emoji } = this.fortunesValue[index];
     this.element.classList.remove("is-broken", "is-revealed");
     this.resumeSpin();
 
@@ -241,7 +241,7 @@ export default class extends Controller {
   }
 
   async share() {
-    const [text, emoji] = this.fortunesValue[this.fortuneValue];
+    const { text, emoji } = this.fortunesValue[this.fortuneValue];
     const message = `My banitsa fortune for ${this.yearValue}: „${text}“ ${emoji} Break off your piece:`;
 
     if (navigator.share) {

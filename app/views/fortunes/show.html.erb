@@ -1,7 +1,6 @@
 <% wrapped = @wrapped %>
 <% brand = brand_name %>
 <% title "#{wrapped.year} Wrapped" %>
-<% fortune_text, fortune_emoji = Fortune.parts(@fortune) %>
 
 <% content_for :ogp do %>
   <%= render "ogp",
@@ -17,8 +16,8 @@
 <div
   class="wrapped"
   data-controller="wrapped"
-  data-wrapped-fortunes-value="<%= Fortune.fortunes.map { Fortune.parts(_1) }.to_json %>"
-  data-wrapped-fortune-value="<%= Fortune.fortunes.index(@fortune) %>"
+  data-wrapped-fortunes-value="<%= Wrapped::FORTUNES.map(&:to_h).to_json %>"
+  data-wrapped-fortune-value="<%= Wrapped::FORTUNES.index(@fortune) %>"
   data-wrapped-year-value="<%= wrapped.fortune_year %>"
   data-wrapped-url-value="<%= fortune_url %>"
   data-action="pointermove@window->wrapped#tilt deviceorientation@window->wrapped#orient"
@@ -92,10 +91,11 @@
             More consistent than your gym membership.
           </p>
         <% end %>
-        <% if wrapped.busiest_month %>
+        <% if (streak = wrapped.carb_free_streak) %>
           <p class="aside">
-            Peak banitsa season: <strong><%= wrapped.busiest_month %></strong>
-            (<%= pluralize wrapped.busiest_month_count, "meetup" %>).
+            Longest carb-free streak: <strong><%= pluralize streak.days, "day" %></strong>
+            (<%= streak.from.strftime("%b %-d") %> → <%= streak.to.strftime("%b %-d") %>).
+            We survived on boza and hope.
             <% if wrapped.first_year < wrapped.year %>
               <%= wrapped.all_time_events_count %> meetups since <%= wrapped.first_year %>. We're not stopping.
             <% end %>
@@ -297,8 +297,8 @@
 
         <div class="fortune-card" aria-live="polite">
           <p class="fortune-card__label">Your късмет for <%= wrapped.fortune_year %></p>
-          <span class="fortune-card__emoji" data-wrapped-target="fortuneEmoji"><%= fortune_emoji %></span>
-          <p class="fortune-card__text" data-wrapped-target="fortuneText"><%= fortune_text %></p>
+          <span class="fortune-card__emoji" data-wrapped-target="fortuneEmoji"><%= @fortune.emoji %></span>
+          <p class="fortune-card__text" data-wrapped-target="fortuneText"><%= @fortune.text %></p>
         </div>
 
         <div class="fortune-actions">

@@ -1,16 +1,16 @@
 # frozen_string_literal: true
 
-class BanitsaWrapped
+class Wrapped
   KILOS_PER_EVENT = 3
 
-  EGGS_PER_KILO = 3.5
-  SIRENE_PER_KILO = 0.27
-  SHEETS_PER_KILO = 7
-  SHEET_LENGTH = 0.5
+  EGGS_PER_KILO = 3
+  SIRENE_PER_KILO = 0.25
+  SHEETS_PER_KILO = 9
+  SHEET_LENGTH = 0.4
   KCAL_PER_KILO = 3_000
 
   PANDA_KILOS = 100
-  LADA_KILOS = 1_050
+  LADA_KILOS = 1_150
   LYUTENITSA_JAR_KILOS = 0.26
   FOOTBALL_PITCH_METERS = 105
   WALKING_KCAL_PER_KM = 55
@@ -30,7 +30,39 @@ class BanitsaWrapped
     Persona.new("🎤", "The Q&A Questioner", "\"This is more of a comment than a question...\" – you, every meetup, mouth full of banitsa.")
   ].freeze
 
+  Fortune = Data.define(:emoji, :text)
+
+  FORTUNES = [
+    Fortune.new("🔝", "Уволненията забрави, топ перформър ще си ти"),
+    Fortune.new("💪", "На баници ще ти върви – най-големите ръки"),
+    Fortune.new("🥔", "Късмет, любов... КАРТОФ"),
+    Fortune.new("💎", "Endless методите научи, end-овете забрави"),
+    Fortune.new("💲", "Харудерен уалет си вземи, криптото не го мисли"),
+    Fortune.new("🚘", "С търпение се зареди, на сфетофар ще чакаш ти"),
+    Fortune.new("💰", "Бизнеса ще ти върви, Shopify не ще те забрани"),
+    Fortune.new("❤️", "Рубини подари, голяма любов ще те сполети"),
+    Fortune.new("🙅‍♂️", "Тестовете си пиши, някой билд да не изплющи"),
+    Fortune.new("🥬", "Баницата откажи, веган ще ставаш ти"),
+    Fortune.new("💶", "Пари в евро ще броиш, за левчетата не ще тъжиш"),
+    Fortune.new("💚", "Сърцето ще ти бие лудо – като зелен билд, същинско чудо"),
+    Fortune.new("✈️", "Път ще хванеш, свят ще видиш – на Balkan Ruby ще се видим"),
+    Fortune.new("📈", "Повишение ще получиш, нов framework не ще учиш"),
+    Fortune.new("🤖", "Промптовете ти ще са кратки, а деплоите – винаги гладки"),
+    Fortune.new("🔧", "Ruby 4 ще инсталираш, нито един gem не ще ремонтираш"),
+    Fortune.new("🛌", "Здраве ще имаш за двама – и on-call смяна няма"),
+    Fortune.new("🥧", "Баница ще хапваш често – на митъп, с приятели, честно"),
+    Fortune.new("🪙", "Паричката е в твоето парче – богатство на всяко ъгълче"),
+    Fortune.new("🔀", "Merge конфликти не ще имаш, с rebase-а ще се разбираш"),
+    Fortune.new("🎤", "На сцената ще излезеш, с доклад всички ще разтресеш"),
+    Fortune.new("🏖️", "Отпуска ще вземеш дълга, без лаптоп и без мъка"),
+    Fortune.new("📚", "Документацията ще четеш, и пак нищо не ще разбереш"),
+    Fortune.new("🏠", "Това парче е за къщата – върни го и си вземи друго")
+  ].freeze
+
   ReceiptLine = Data.define(:label, :kilos)
+  Streak = Data.define(:from, :to) do
+    def days = (to - from).to_i
+  end
 
   attr_reader :year
 
@@ -45,8 +77,7 @@ class BanitsaWrapped
   def fortune_year = year + 1
 
   def events
-    @events ||= Event
-      .includes(talks: :speakers)
+    @events ||= Event .includes(talks: :speakers)
       .where.not(published_at: nil)
       .where(time: Date.new(year).all_year)
       .order(:time)
@@ -60,18 +91,17 @@ class BanitsaWrapped
   def ruby_events_count = events_count - vibe_events_count
 
   def events_per_month
-    counts = events.group_by { _1.time.month }.transform_values(&:size)
-    (1..12).map { counts.fetch(_1, 0) }
+    counts = events.group_by { it.time.month }.transform_values(&:size)
+    (1..12).map { counts.fetch(it, 0) }
   end
 
-  def busiest_month
-    count = events_per_month.max
-    return if count.zero?
-
-    Date::MONTHNAMES[events_per_month.index(count) + 1]
+  def carb_free_streak
+    events
+      .map { it.time.to_date }
+      .each_cons(2)
+      .map { |from, to| Streak.new(from, to) }
+      .max_by(&:days)
   end
-
-  def busiest_month_count = events_per_month.max
 
   def days_between_events
     return if events_count.zero?
@@ -104,7 +134,7 @@ class BanitsaWrapped
       ]
       subtotal = lines.sum(&:kilos)
       lines << ReceiptLine.new("Euro rounding (sorry)", (subtotal * 0.1).ceil(1))
-      lines.map { ReceiptLine.new(_1.label, _1.kilos.round(1)) }
+      lines.map { ReceiptLine.new(it.label, it.kilos.round(1)) }
     end
   end
 
@@ -137,4 +167,6 @@ class BanitsaWrapped
   def sofia_varna_walks = (kcal / WALKING_KCAL_PER_KM.to_f / SOFIA_VARNA_KM).round(1)
 
   def persona = PERSONAS.sample
+
+  def fortune = FORTUNES.sample
 end
