@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module Admin::FormHelper
   class Builder < ActionView::Helpers::FormBuilder
     FIELD_CLASSES = {
@@ -157,8 +155,8 @@ module Admin::FormHelper
       @template.admin_button(:primary, type: :submit, **) { value }
     end
 
-    FIELDSET_CLASSES = "p-4 pt-0 space-y-4 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600"
-    LEGEND_CLASSES = "text-sm font-medium leading-6 text-gray-500 dark:text-gray-400"
+    FIELDSET_CLASSES = "p-4 pt-0 space-y-4 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600".freeze
+    LEGEND_CLASSES = "text-sm font-medium leading-6 text-gray-500 dark:text-gray-400".freeze
 
     def fieldset(legend, appendable: false, class: nil, &block)
       options = { class: [FIELDSET_CLASSES, binding.local_variable_get(:class)] }

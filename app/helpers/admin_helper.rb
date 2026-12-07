@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module AdminHelper
   ADMIN_BADGE_VARIANTS = {
     primary: "ring-gray-600/20 dark:ring-gray-400/30 bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300",

@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module EventHelper
   EVENT_CARD_COLORS = {
     bg_head: %w[

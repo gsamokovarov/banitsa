@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 class JobRenderer
   class << self
     def render_html(job)

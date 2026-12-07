@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 class Wrapped
   KILOS_PER_EVENT = 3
 

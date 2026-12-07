@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 # Taken from upstream rails. See the link below for more details.
 #
 # https://github.com/rails/rails/blob/master/activerecord/test/cases/test_case.rb

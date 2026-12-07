@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 class EventPagination
   FIRST_EVENT_YEAR = 2017
 

@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require "rails/generators"
 
 class Admin::ScaffoldGenerator < Rails::Generators::Base

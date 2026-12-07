@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 class InfraController < ActionController::Base
   def health
     Event.count

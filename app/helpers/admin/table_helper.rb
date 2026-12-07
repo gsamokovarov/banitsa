@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module Admin::TableHelper
   class Column
     def initialize(view_context, name = nil, getter = nil, &block)

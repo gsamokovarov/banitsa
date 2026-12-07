@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 class Job < ApplicationRecord
   has_many_attached :photos
   has_one_attached :ogp_image

@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module ApplicationHelper
   def brand_name(vibe = Current.vibe?)
     vibe ? "Vibe Banitsa" : "Ruby Banitsa"

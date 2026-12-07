@@ -1,9 +1,7 @@
-# frozen_string_literal: true
-
 module EventCalendar
   extend self
 
-  ORGANIZER_EMAIL = "genadi@hey.com"
+  ORGANIZER_EMAIL = "genadi@hey.com".freeze
   EVENT_DURATION = 1.hour
 
   def for(events)

@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module MapHelper
   mattr_accessor(:google_api_key)
   mattr_accessor(:google_api_url) { "https://www.google.com/maps/embed/v1/place" }

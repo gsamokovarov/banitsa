@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 class EventDetails
   delegate_missing_to :@event
 

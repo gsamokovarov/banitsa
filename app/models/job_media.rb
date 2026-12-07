@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 class JobMedia
   def initialize(job)
     @job = job
