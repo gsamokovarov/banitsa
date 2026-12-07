@@ -7,7 +7,7 @@
         title: event.title,
         description: render_markdown(event.summary, plain: true),
         url: event_url(event.id),
-        image: event.ogp_image_url || image_url(event.vibe? ? "vibe_banner.png" : "banner.png") %>
+        image: ogp_image(event.ogp_image) || banner_ogp_image(event.vibe?) %>
 <% end %>
 
 <%= render "section" do %>

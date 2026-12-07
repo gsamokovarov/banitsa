@@ -14,8 +14,8 @@
       <%= render "ogp",
             title: brand_name,
             description: "#{brand_name} is the Ruby meetup in Sofia, Bulgaria. We get together in a casual setting, munch a bit of fresh banitsa and talk about all those rubies.",
-            url: request.original_url,
-            image: image_url(Current.vibe? ? "vibe_banner.png" : "banner.png") %>
+            url: "#{request.base_url}#{request.path}",
+            image: banner_ogp_image %>
     <% end %>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"WebSite","name":"<%= brand_name %>","url":"<%= root_url %>"}

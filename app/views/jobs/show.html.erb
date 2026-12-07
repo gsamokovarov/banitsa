@@ -5,7 +5,7 @@
         title: @job.title,
         description: job_render(@job, plain: true),
         url: job_url(@job),
-        image: @job.ogp_image_url || image_url("banner.png") %>
+        image: ogp_image(@job.ogp_image, @job.logo) || banner_ogp_image %>
 <% end %>
 
 <%= render "section", title: @job.title, title_element: "h1" do %>

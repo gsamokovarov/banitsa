@@ -58,10 +58,6 @@ class EventDetails
     online? && Time.current.between?(1.hour.before(time), time.end_of_day)
   end
 
-  def ogp_image_url
-    Link.rails_storage_proxy_url(ogp_image) if ogp_image.attached?
-  end
-
   private
 
   def t(time_format)
