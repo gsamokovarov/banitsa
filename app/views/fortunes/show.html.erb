@@ -1,3 +1,318 @@
-<p class="fortune">
-  <%= @fortune %>
-</p>
+<% wrapped = @wrapped %>
+<% brand = brand_name %>
+<% title "#{wrapped.year} Wrapped" %>
+<% fortune_text, fortune_emoji = Fortune.parts(@fortune) %>
+
+<% content_for :ogp do %>
+  <%= render "ogp",
+        title: "#{brand} Wrapped #{wrapped.year} 🥧",
+        description: "How many kilos of banitsa did we eat in #{wrapped.year}? Unwrap our year, then break off your piece and find your fortune for #{wrapped.fortune_year}.",
+        url: fortune_url,
+        image: image_url("fortune_banner.png") %>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="<%= brand %> Wrapped <%= wrapped.year %> – a 3D banitsa, a receipt for way too many kilos of it and a fortune slip">
+<% end %>
+
+<div
+  class="wrapped"
+  data-controller="wrapped"
+  data-wrapped-fortunes-value="<%= Fortune.fortunes.map { Fortune.parts(_1) }.to_json %>"
+  data-wrapped-fortune-value="<%= Fortune.fortunes.index(@fortune) %>"
+  data-wrapped-year-value="<%= wrapped.fortune_year %>"
+  data-wrapped-url-value="<%= fortune_url %>"
+  data-action="pointermove@window->wrapped#tilt deviceorientation@window->wrapped#orient"
+>
+  <div class="wrapped-backdrop" aria-hidden="true">
+    <% [[8, 14, 46, 0], [86, 18, 34, 2], [14, 78, 30, 4], [90, 72, 52, 1], [50, 92, 26, 3], [72, 42, 22, 5]].each do |x, y, size, delay| %>
+      <%= render "cube", x:, y:, size:, delay: %>
+    <% end %>
+    <% [[28, 10, 0], [68, 86, 3], [4, 46, 1.5], [96, 40, 4.5]].each do |x, y, delay| %>
+      <span class="floater" style="--x: <%= x %>%; --y: <%= y %>%; --delay: -<%= delay %>s">💎</span>
+    <% end %>
+  </div>
+
+  <button class="wrapped-arrow wrapped-arrow--prev" data-action="wrapped#prev" aria-label="Previous">←</button>
+
+  <div class="story" data-wrapped-target="story" data-action="pointerdown->wrapped#press pointerup->wrapped#release pointercancel->wrapped#cancel pointerleave->wrapped#cancel">
+    <div class="story__chrome">
+      <div class="bars">
+        <% 9.times do %>
+          <div class="bar" data-wrapped-target="bar">
+            <span class="bar__fill" data-action="animationend->wrapped#ended"></span>
+          </div>
+        <% end %>
+      </div>
+      <div class="story__header">
+        <%= link_to root_path, class: "story__brand" do %>
+          <%= render "logo_icon", classes: "story__logo" %>
+          <span class="logo-wordmark"><%= brand %></span>
+        <% end %>
+        <button class="story__skip" data-action="wrapped#skip">Skip to fortune →</button>
+      </div>
+    </div>
+
+    <section class="slide slide--intro" data-wrapped-target="slide" data-duration="6500" data-theme="dark">
+      <div class="slide__body">
+        <p class="kicker">Your <%= brand %></p>
+        <h1 class="mega mega--stack">
+          <span>Wrapped</span>
+          <span class="mega__year"><%= wrapped.year %></span>
+        </h1>
+        <div class="banitsa-scene banitsa-scene--spin">
+          <%= render "banitsa" %>
+        </div>
+        <p class="hint">Tap to unwrap <span class="hint__arrow">→</span></p>
+      </div>
+    </section>
+
+    <section class="slide slide--events" data-wrapped-target="slide" data-duration="9000" data-theme="dark">
+      <div class="slide__body">
+        <p class="kicker">In <%= wrapped.year %> we got together</p>
+        <p class="giant">
+          <span class="extrude" data-count="<%= wrapped.events_count %>"><%= wrapped.events_count %></span>
+          <span class="giant__unit">times</span>
+        </p>
+
+        <div class="months">
+          <% wrapped.events_per_month.each_with_index do |count, index| %>
+            <div class="month <%= "is-on" if count.positive? %>" style="--i: <%= index %>">
+              <div class="month__front"><%= Date::ABBR_MONTHNAMES[index + 1] %></div>
+              <div class="month__back">
+                <span><%= "🥧" * [count, 3].min %></span>
+                <small><%= Date::ABBR_MONTHNAMES[index + 1] %></small>
+              </div>
+            </div>
+          <% end %>
+        </div>
+
+        <% if wrapped.days_between_events %>
+          <p class="lede">
+            That's a banitsa every <strong>~<%= wrapped.days_between_events %> days</strong>.
+            More consistent than your gym membership.
+          </p>
+        <% end %>
+        <% if wrapped.busiest_month %>
+          <p class="aside">
+            Peak banitsa season: <strong><%= wrapped.busiest_month %></strong>
+            (<%= pluralize wrapped.busiest_month_count, "meetup" %>).
+            <% if wrapped.first_year < wrapped.year %>
+              <%= wrapped.all_time_events_count %> meetups since <%= wrapped.first_year %>. We're not stopping.
+            <% end %>
+          </p>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="slide slide--receipt" data-wrapped-target="slide" data-duration="12000">
+      <div class="slide__body">
+        <p class="kicker">So, how much banitsa did we eat?</p>
+        <p class="lede lede--tight">The official number is <strong><%= wrapped.official_kilos %> kg</strong>. Let's be honest, though.</p>
+
+        <div class="printer">
+          <div class="printer__slot"></div>
+          <div class="printer__paper">
+            <div class="receipt">
+              <p class="receipt__center">
+                <strong><%= brand.upcase %> LTD.</strong><br>
+                ул. „Баница“ №1, София<br>
+                КАСОВ БОН #<%= wrapped.year %>
+              </p>
+              <hr>
+              <% wrapped.receipt.each_with_index do |line, index| %>
+                <p class="receipt__line" style="--i: <%= index %>">
+                  <span><%= line.label %></span>
+                  <span><%= index.zero? ? "" : "+" %><%= number_with_precision line.kilos, precision: 1 %> kg</span>
+                </p>
+              <% end %>
+              <hr>
+              <p class="receipt__line receipt__line--total">
+                <span>ОБЩО / TOTAL</span>
+                <span><%= number_with_precision wrapped.total_kilos, precision: 1 %> kg</span>
+              </p>
+              <p class="receipt__center receipt__small">
+                Inflation: +<%= wrapped.inflation_percent %>% · Paid in crumbs
+              </p>
+              <div class="receipt__barcode"></div>
+              <p class="receipt__center receipt__small">БЛАГОДАРИМ ВИ! COME AGAIN 🥧</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--kilos" data-wrapped-target="slide" data-duration="9000" data-theme="dark">
+      <div class="slide__body">
+        <p class="kicker">Together we ate</p>
+        <p class="giant giant--kilos">
+          <span class="extrude extrude--light" data-count="<%= wrapped.total_kilos %>" data-decimals="1"><%= number_with_precision wrapped.total_kilos, precision: 1 %></span>
+          <span class="giant__unit">kg</span>
+        </p>
+        <p class="kicker">of banitsa. That's roughly...</p>
+
+        <ul class="equivalents">
+          <li style="--i: 0">
+            <span class="equivalents__emoji">🐼</span>
+            <span><strong data-count="<%= wrapped.pandas %>" data-decimals="1"><%= wrapped.pandas %></strong> giant pandas</span>
+          </li>
+          <li style="--i: 1">
+            <span class="equivalents__emoji">🫙</span>
+            <span><strong data-count="<%= wrapped.lyutenitsa_jars %>"><%= number_with_delimiter wrapped.lyutenitsa_jars %></strong> jars of lyutenitsa</span>
+          </li>
+          <li style="--i: 2">
+            <span class="equivalents__emoji">🚗</span>
+            <span><strong data-count="<%= wrapped.ladas %>" data-decimals="2"><%= wrapped.ladas %></strong> Lada Nivas</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide slide--ingredients" data-wrapped-target="slide" data-duration="10000">
+      <div class="slide__body">
+        <p class="kicker">It took a village. And</p>
+
+        <div class="tiles">
+          <div class="tile" style="--i: 0">
+            <span class="tile__emoji">🥚</span>
+            <strong data-count="<%= wrapped.eggs %>"><%= number_with_delimiter wrapped.eggs %></strong>
+            <span>eggs</span>
+          </div>
+          <div class="tile" style="--i: 1">
+            <span class="tile__emoji">🧀</span>
+            <strong data-count="<%= wrapped.sirene_kilos %>" data-decimals="1"><%= wrapped.sirene_kilos %></strong>
+            <span>kg of sirene</span>
+          </div>
+          <div class="tile" style="--i: 2">
+            <span class="tile__emoji">📜</span>
+            <strong data-count="<%= wrapped.phyllo_sheets %>"><%= number_with_delimiter wrapped.phyllo_sheets %></strong>
+            <span>phyllo sheets</span>
+          </div>
+        </div>
+
+        <div class="phyllo" aria-hidden="true">
+          <% 9.times do |index| %>
+            <i style="--i: <%= index %>"></i>
+          <% end %>
+        </div>
+
+        <p class="lede">
+          Laid end to end, that phyllo stretches <strong><%= number_with_delimiter wrapped.phyllo_meters %> m</strong>.
+          That's <%= wrapped.football_pitches %> football pitches of pastry.
+        </p>
+        <p class="aside">
+          <strong><%= number_with_delimiter wrapped.kcal %> kcal</strong> – enough to walk from Sofia
+          to Varna <%= wrapped.sofia_varna_walks %> times. We took the metro.
+        </p>
+      </div>
+    </section>
+
+    <section class="slide slide--talks" data-wrapped-target="slide" data-duration="9000">
+      <div class="slide__body">
+        <p class="kicker">Between bites, we listened to</p>
+        <p class="giant giant--medium">
+          <span class="extrude" data-count="<%= wrapped.talks_count %>"><%= wrapped.talks_count %></span>
+          <span class="giant__unit">talks</span>
+        </p>
+        <p class="lede lede--tight">by <strong><%= pluralize wrapped.speakers_count, "brave speaker" %></strong> with crumbs on their slides.</p>
+
+        <% talks = wrapped.talks.first(12) %>
+        <% if talks.any? %>
+          <div class="ring-scene" aria-hidden="true">
+            <div class="ring" style="--n: <%= [talks.size, 6].max %>">
+              <% talks.each_with_index do |talk, index| %>
+                <div class="ring__card" style="--i: <%= index %>">
+                  <span>“<%= talk.title %>”</span>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <p class="aside">Your next talk could be here. <%= mail_to "speak@rubybanitsa.com", "Pitch it →", subject: "#{brand} talk" %></p>
+      </div>
+    </section>
+
+    <section class="slide slide--genres" data-wrapped-target="slide" data-duration="8000">
+      <div class="slide__body">
+        <p class="kicker">Your top genre was</p>
+        <% vibe_won = wrapped.vibe_events_count > wrapped.ruby_events_count %>
+        <h2 class="mega <%= "mega--vibe" if vibe_won %>"><%= vibe_won ? "Vibes" : "Ruby" %></h2>
+
+        <% max = [wrapped.ruby_events_count, wrapped.vibe_events_count, 1].max %>
+        <div class="genres">
+          <div class="genre" style="--share: <%= wrapped.ruby_events_count * 100 / max %>%">
+            <span class="genre__name">💎 Ruby Banitsa</span>
+            <span class="genre__bar"><span></span></span>
+            <span class="genre__count"><%= wrapped.ruby_events_count %></span>
+          </div>
+          <div class="genre genre--vibe" style="--share: <%= wrapped.vibe_events_count * 100 / max %>%">
+            <span class="genre__name">✨ Vibe Banitsa</span>
+            <span class="genre__bar"><span></span></span>
+            <span class="genre__count"><%= wrapped.vibe_events_count %></span>
+          </div>
+        </div>
+
+        <p class="lede">
+          <% if wrapped.vibe_events_count.positive? %>
+            And a whole new genre dropped: <strong>Vibe Banitsa</strong>. Same pastry, more vibes.
+          <% else %>
+            Vibe Banitsa is still in the oven. 🔥
+          <% end %>
+        </p>
+      </div>
+    </section>
+
+    <% persona = wrapped.persona %>
+    <section class="slide slide--persona" data-wrapped-target="slide" data-duration="9000">
+      <div class="slide__body">
+        <p class="kicker">Your banitsa personality</p>
+        <div class="persona">
+          <div class="persona__card">
+            <span class="persona__emoji"><%= persona.emoji %></span>
+            <h2 class="persona__name"><%= persona.name %></h2>
+            <p><%= persona.description %></p>
+          </div>
+        </div>
+        <p class="aside">Assigned at random. Like everything in life.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--fortune" data-wrapped-target="slide" data-duration="0" data-theme="dark">
+      <div class="slide__body">
+        <div class="fortune-intro">
+          <p class="kicker">One last thing. A tradition.</p>
+          <h2 class="title">Break off your piece</h2>
+          <p class="lede">
+            Every New Year's, Bulgarians bake <strong>късмети</strong> – little fortunes on dogwood twigs –
+            into the banitsa. Whatever's in your piece is your <%= wrapped.fortune_year %>.
+          </p>
+        </div>
+
+        <button class="banitsa-scene banitsa-scene--fortune" data-action="wrapped#break" aria-label="Break the banitsa">
+          <%= render "banitsa" %>
+          <span class="twig" aria-hidden="true"><span class="twig__paper"></span></span>
+        </button>
+
+        <p class="hint fortune-hint">Tap the banitsa <span class="hint__arrow">👆</span></p>
+
+        <div class="fortune-card" aria-live="polite">
+          <p class="fortune-card__label">Your късмет for <%= wrapped.fortune_year %></p>
+          <span class="fortune-card__emoji" data-wrapped-target="fortuneEmoji"><%= fortune_emoji %></span>
+          <p class="fortune-card__text" data-wrapped-target="fortuneText"><%= fortune_text %></p>
+        </div>
+
+        <div class="fortune-actions">
+          <button class="btn-pop" data-action="wrapped#share">
+            <span data-wrapped-target="shareLabel">Share my fortune</span>
+          </button>
+          <button class="btn-pop btn-pop--light" data-action="wrapped#another">Another piece 🤫</button>
+          <button class="btn-pop btn-pop--ghost" data-action="wrapped#replay">↺ Replay</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="confetti" data-wrapped-target="confetti" aria-hidden="true"></div>
+  </div>
+
+  <button class="wrapped-arrow wrapped-arrow--next" data-action="wrapped#next" aria-label="Next">→</button>
+</div>

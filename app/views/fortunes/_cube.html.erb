@@ -1,0 +1,8 @@
+<%# locals: (x:, y:, size:, delay:) %>
+<div class="cube-float" style="--x: <%= x %>%; --y: <%= y %>%; --size: <%= size %>px; --delay: -<%= delay %>s">
+  <div class="cube">
+    <% %w[front back left right top bottom].each do |face| %>
+      <i class="cube__face cube__face--<%= face %>"></i>
+    <% end %>
+  </div>
+</div>

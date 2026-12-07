@@ -1,0 +1,30 @@
+<div class="banitsa">
+  <div class="banitsa__spinner">
+  <% %w[left right].each do |side| %>
+    <div class="banitsa__half banitsa__half--<%= side %>">
+      <% 10.times do |index| %>
+        <i class="banitsa__layer" style="--i: <%= index %>"></i>
+      <% end %>
+      <div class="banitsa__top">
+        <svg viewBox="0 0 2603 2603" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M1266 1185c136,0 164,105 132,187 -46,116 -558,190 -464,-248 76,-357 322,-415 536,-289 329,195 310,467 149,697 -136,194 -292,280 -444,282 -165,3 -361,-92 -483,-251 -151,-196 -138,-426 -48,-634 123,-284 308,-457 523,-502 399,-85 702,221 850,553 122,275 81,483 -148,752 -310,365 -536,234 -564,748"
+            fill="none"
+            class="banitsa__groove"
+            stroke-width="150"
+            stroke-linecap="round"
+          />
+          <path
+            d="M1266 1185c136,0 164,105 132,187 -46,116 -558,190 -464,-248 76,-357 322,-415 536,-289 329,195 310,467 149,697 -136,194 -292,280 -444,282 -165,3 -361,-92 -483,-251 -151,-196 -138,-426 -48,-634 123,-284 308,-457 523,-502 399,-85 702,221 850,553 122,275 81,483 -148,752 -310,365 -536,234 -564,748"
+            fill="none"
+            class="banitsa__shine"
+            stroke-width="40"
+            stroke-linecap="round"
+            transform="translate(-30 -30)"
+          />
+        </svg>
+      </div>
+    </div>
+  <% end %>
+  </div>
+</div>

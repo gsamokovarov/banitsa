@@ -21,3 +21,6 @@ application.register("flash", FlashController)
 
 import ModalController from "./modal_controller"
 application.register("modal", ModalController)
+
+import WrappedController from "./wrapped_controller"
+application.register("wrapped", WrappedController)
