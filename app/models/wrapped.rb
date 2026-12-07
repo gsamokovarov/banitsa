@@ -13,8 +13,8 @@ class Wrapped
   LADA_KILOS = 1_150
   LYUTENITSA_JAR_KILOS = 0.26
   FOOTBALL_PITCH_METERS = 105
-  WALKING_KCAL_PER_KM = 55
-  SOFIA_VARNA_KM = 440
+  KWH_PER_KCAL = 0.001163
+  STUDENTSKI_GRAD_HEAT_KW = 30_000
 
   Persona = Data.define(:emoji, :name, :description)
 
@@ -166,7 +166,7 @@ class Wrapped
 
   def kcal = (total_kilos * KCAL_PER_KILO).round
 
-  def sofia_varna_walks = (kcal / WALKING_KCAL_PER_KM.to_f / SOFIA_VARNA_KM).round(1)
+  def studentski_grad_heat_seconds = (kcal * KWH_PER_KCAL / STUDENTSKI_GRAD_HEAT_KW * 3600).round
 
   def persona = PERSONAS.sample
 
