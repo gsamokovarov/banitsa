@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-class FortunesController < ApplicationController
-  layout "fortunes"
+class WrappedController < ApplicationController
+  layout "wrapped"
 
   def show
     @wrapped = Wrapped.new

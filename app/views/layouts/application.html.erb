@@ -66,7 +66,7 @@
               <%= yield %>
             </main>
 
-            <%= render "sidebar", jobs: @current_jobs %>
+            <%= render "sidebar", jobs: @current_jobs, wrapped: @wrapped %>
           </div>
         <% end %>
       </div>

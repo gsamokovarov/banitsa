@@ -4,6 +4,12 @@
 
 <aside class="lg:sticky lg:-top-6" data-turbo-permanent>
   <div class="lg:w-80 xl:w-96">
+    <% if wrapped&.events_count&.positive? %>
+      <div class="pt-16">
+        <%= render "wrapped_card", wrapped: wrapped %>
+      </div>
+    <% end %>
+
     <%= render "section" do %>
       <div class="lg:text-center">
         <%= render "section_title", title: "Jobs" %>

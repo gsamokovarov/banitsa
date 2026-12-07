@@ -9,8 +9,7 @@ Rails.application.routes.draw do
 
   get "/during/:year/", to: "events#index", as: :events_year
 
-  resource :fortune, only: :show
-  get "/wrapped", to: redirect("/fortune")
+  resource :wrapped, only: :show, controller: :wrapped
   resource :slack, only: :show
   resource :join, only: :show
   resources :events, only: %i[show index]

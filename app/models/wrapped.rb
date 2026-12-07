@@ -70,6 +70,8 @@ class Wrapped
     today.month == 12 ? today.year : today.year - 1
   end
 
+  def self.in_season?(today = Date.current) = today.month.in?([12, 1])
+
   def initialize(year = self.class.default_year)
     @year = year
   end
