@@ -73,11 +73,11 @@ class Wrapped
   def fortune_year = year + 1
 
   def events
-    @events ||= Event .includes(talks: :speakers)
-      .where.not(published_at: nil)
-      .where(time: Date.new(year).all_year)
-      .order(:time)
-      .to_a
+    @events ||= Event.includes(talks: :speakers)
+                     .where.not(published_at: nil)
+                     .where(time: Date.new(year).all_year)
+                     .order(:time)
+                     .to_a
   end
 
   def events_count = events.size

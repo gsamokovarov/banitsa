@@ -21,7 +21,7 @@ class EventDetails
 
   def human_datetime(format = :medium)
     if format == :short
-      "#{time.strftime('%e %B')} at #{human_time}"
+      "#{time.strftime("%e %B")} at #{human_time}"
     elsif format == :long
       "#{human_date} at #{human_time} (#{time.time_zone.name})"
     else

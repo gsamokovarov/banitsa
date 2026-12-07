@@ -4,6 +4,7 @@ AllCops:
   Exclude:
     - "db/**/*"
     - "bin/**/*"
+    - "tmp/**/*"
 
 # I can set other things than accessors.
 Naming/AccessorMethodName:
@@ -79,6 +80,9 @@ Style/SymbolArray:
 Style/StringLiterals:
   EnforcedStyle: double_quotes
 
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: double_quotes
+
 Style/AccessModifierDeclarations:
   Enabled: false
 
@@ -106,10 +110,8 @@ Metrics/BlockLength:
 Metrics/ParameterLists:
   CountKeywordArgs: false
 
-# The admin form builder is one input method per field type.
 Metrics/ClassLength:
-  Exclude:
-    - "app/helpers/admin/form_helper.rb"
+  Max: 300
 
 # Sometimes life leaves you no choice. True story.
 Lint/SuppressedException:

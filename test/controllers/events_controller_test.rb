@@ -17,8 +17,8 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "text/calendar", response.media_type
     calendars = Icalendar::Calendar.parse(response.body)
     assert_equal 1, calendars.size
-    assert_equal events.map { Link.event_url(_1) }, calendars.first.events.map { _1.uid.to_s }
-    assert_equal events.map { Link.event_url(_1) }, calendars.first.events.map { _1.url.to_s }
+    assert_equal(events.map { Link.event_url(_1) }, calendars.first.events.map { _1.uid.to_s })
+    assert_equal(events.map { Link.event_url(_1) }, calendars.first.events.map { _1.url.to_s })
   end
 
   test "GET /events.ics returns an empty calendar when no events are published" do

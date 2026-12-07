@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 config = {
   server: "168.119.247.9",
   app: "banitsa",
