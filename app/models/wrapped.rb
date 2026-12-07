@@ -26,7 +26,7 @@ class Wrapped
     Persona.new("🕊️", "The Last Piece Diplomat", "Nobody takes the last piece. Except you, after a polite, strategic 40 minute wait."),
     Persona.new("🫙", "The Lyutenitsa Heretic", "You put lyutenitsa on banitsa. We have talked about this. We still love you."),
     Persona.new("🎤", "The Q&A Questioner", "\"This is more of a comment than a question...\" – you, every meetup, mouth full of banitsa.")
-  ].freeze
+  ]
 
   Fortune = Data.define(:emoji, :text)
 
@@ -49,7 +49,7 @@ class Wrapped
     Fortune.new("🔧", "Агентурно ще се ускориш – държавана работа ще намериш"),
     Fortune.new("🛌", "Здраве ще имаш за двама, а on-call смяна няма"),
     Fortune.new("🥧", "Баница ще хапваш често – на митъп, с приятели, честно")
-  ].freeze
+  ]
 
   ReceiptLine = Data.define(:label, :kilos)
   Streak = Data.define(:from, :to) do

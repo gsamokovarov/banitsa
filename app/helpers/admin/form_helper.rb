@@ -7,7 +7,7 @@ module Admin::FormHelper
       ],
       error: "text-red-900 dark:text-red-300 ring-red-300 dark:ring-red-500 placeholder:text-red-300 dark:placeholder:text-red-500 focus:ring-red-500 dark:bg-gray-800",
       valid: "text-gray-900 dark:text-gray-100 ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-indigo-600 dark:bg-gray-800",
-    }.freeze
+    }
 
     def check_box_input(method, label: method, checked_value: "1", unchecked_value: "0", **, &addendum)
       field_classes = [
@@ -155,8 +155,8 @@ module Admin::FormHelper
       @template.admin_button(:primary, type: :submit, **) { value }
     end
 
-    FIELDSET_CLASSES = "p-4 pt-0 space-y-4 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600".freeze
-    LEGEND_CLASSES = "text-sm font-medium leading-6 text-gray-500 dark:text-gray-400".freeze
+    FIELDSET_CLASSES = "p-4 pt-0 space-y-4 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600"
+    LEGEND_CLASSES = "text-sm font-medium leading-6 text-gray-500 dark:text-gray-400"
 
     def fieldset(legend, appendable: false, class: nil, &block)
       options = { class: [FIELDSET_CLASSES, binding.local_variable_get(:class)] }

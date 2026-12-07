@@ -2,7 +2,7 @@ require "test_helper"
 
 module Admin
   class ResourcesTest < ActionDispatch::IntegrationTest
-    RESOURCES = %w[events talks speakers venues sponsorships jobs companies contacts].freeze
+    RESOURCES = %w[events talks speakers venues sponsorships jobs companies contacts]
 
     setup do
       @event = create :event, :impulsive

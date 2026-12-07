@@ -27,7 +27,7 @@ module EventHelper
       bg-x-green/20
       bg-x-orange/20
     ]
-  }.freeze
+  }
 
   def event_card_colors(event_id)
     color_index = event_id % EVENT_CARD_COLORS[:bg_head].size

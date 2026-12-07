@@ -22,7 +22,7 @@ module ApplicationHelper
     hover:-translate-y-1
     transition
     ease-in-out
-  ].freeze
+  ]
 
   def primary_button(url, **options, &block)
     defaults = { class: PRIMARY_BUTTON_CLASSES }
@@ -45,7 +45,7 @@ module ApplicationHelper
     hover:-translate-y-1
     transition
     ease-in-out
-  ].freeze
+  ]
 
   def secondary_button(url, **options, &block)
     defaults = { class: SECONDARY_BUTTON_CLASSES }
@@ -60,7 +60,7 @@ module ApplicationHelper
 
   LINK_PRIMARY_CLASSES = %w[
     text-brand-500 hover:underline hover:decoration-brand-500 hover:underline-offset-4 hover:ease-in-out
-  ].freeze
+  ]
 
   def link_primary(name = nil, options = nil, html_options = nil, &block)
     defaults = { class: LINK_PRIMARY_CLASSES }

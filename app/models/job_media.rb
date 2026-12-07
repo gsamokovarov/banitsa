@@ -8,7 +8,7 @@ class JobMedia
     medium: "60x60",
     big: "160x160",
     pristine: nil
-  }.freeze
+  }
 
   def thumb(size: :small)
     return unless thumbnail_or_logo.attached?

@@ -4,7 +4,7 @@ module AdminHelper
     success: "ring-green-600/20 dark:ring-green-400/30 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400",
     warning: "ring-yellow-600/20 dark:ring-yellow-400/30 bg-yellow-50 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400",
     danger: "ring-brand-500/20 dark:ring-brand-400/30 bg-brand-50 dark:bg-brand-900/30 text-brand-500 dark:text-brand-400",
-  }.freeze
+  }
 
   def admin_badge(variant, content = nil, **options, &)
     classes = [
@@ -20,12 +20,12 @@ module AdminHelper
     primary: "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:outline-indigo-600",
     secondary: "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 ring-1 ring-gray-300 dark:ring-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600 focus-visible:outline-gray-600",
     danger: "bg-red-600 text-white hover:bg-red-500 focus-visible:outline-red-600",
-  }.freeze
+  }
 
   ADMIN_BUTTON_SIZES = {
     small: "px-2 py-1 text-sm",
     medium: "px-3 py-2 text-sm",
-  }.freeze
+  }
 
   def admin_button(variant, size = :medium, link: false, delete: nil, post: nil, **options, &)
     classes = [
