@@ -271,17 +271,17 @@ export default class extends Controller {
 
   async share() {
     const { text, emoji } = this.fortunesValue[this.fortuneValue];
-    const message = `My banitsa fortune for ${this.yearValue}: „${text}“ ${emoji} Break off your piece:`;
+    const message = `My banitsa fortune for ${this.yearValue}: „${text}“ ${emoji} Break off your piece: ${this.urlValue}`;
 
     if (navigator.share) {
       try {
-        await navigator.share({ title: document.title, text: message, url: this.urlValue });
+        await navigator.share({ text: message });
       } catch {}
       return;
     }
 
     try {
-      await navigator.clipboard.writeText(`${message} ${this.urlValue}`);
+      await navigator.clipboard.writeText(message);
       this.flashShareLabel("Copied! Now paste it everywhere 📋");
     } catch {
       this.flashShareLabel("Couldn't copy, screenshot it! 📸");
