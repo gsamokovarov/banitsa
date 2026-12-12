@@ -29,8 +29,8 @@ module AdminHelper
 
   def admin_button(variant, size = :medium, link: false, delete: nil, post: nil, **options, &)
     classes = [
-      "inline-block rounded-md text-center font-semibold shadow-sm",
-      "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+      "inline-block rounded-md text-center font-semibold shadow-xs",
+      "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2",
       ADMIN_BUTTON_SIZES.fetch(size),
       ADMIN_BUTTON_VARIANTS.fetch(variant),
       options[:class]

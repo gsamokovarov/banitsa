@@ -9,7 +9,6 @@ end
 
 gem "bootsnap", require: false
 gem "clockwork"
-gem "cssbundling-rails", "~> 1.2"
 gem "icalendar"
 gem "image_processing", "~> 1.14"
 gem "jsbundling-rails"
@@ -24,6 +23,7 @@ gem "solid_cache"
 gem "solid_queue"
 gem "sqlite3"
 gem "stimulus-rails", "~> 1.2"
+gem "tailwindcss-rails", "~> 4.7"
 gem "turbo-rails", "~> 1.4"
 
 group :production do

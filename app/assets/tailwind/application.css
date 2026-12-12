@@ -1,18 +1,105 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
 
-@layer components {
-  .btn-primary {
-    @apply
-			inline-flex
+@source "../../views";
+@source "../../helpers";
+@source "../../javascript";
+@source "../stylesheets";
+
+/* `ring` is the wrapped carousel's own class (see wrapped.css), not the ring utility. */
+@source not inline("ring");
+
+@plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/forms";
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --shadow-brutal: 4px 4px #000;
+  --shadow-brutal-md: 6px 6px #000;
+
+  --color-brand-50: #fdf2f3;
+  --color-brand-100: #fce9eb;
+  --color-brand-200: #f8ced3;
+  --color-brand-300: #f2abb2;
+  --color-brand-400: #eb7f8a;
+  --color-brand-500: #e03647;
+  --color-brand-600: #d42133;
+  --color-brand-700: #b51c2b;
+  --color-brand-800: #9f1926;
+  --color-brand-900: #7a131d;
+  --color-brand-950: #400a0f;
+
+  --color-x-cyan: #b1e7f6;
+  --color-x-lime: #90ee90;
+  --color-x-purple: #c4a1ff;
+  --color-x-yellow: #fdf2b3;
+  --color-x-magenta: #ffb2ef;
+  --color-x-green: #7fbc8c;
+  --color-x-orange: #f6c945;
+
+  --color-chroma-green: #00b140;
+  --color-chroma-orange: #ff4500;
+}
+
+/*
+  Tailwind CSS v4 changed these defaults. Keep the v3 look: borders default
+  to gray-200 (not currentcolor), buttons get a pointer and file inputs keep
+  the native "Choose File" button.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::file-selector-button {
+    all: revert;
+    font: inherit;
+  }
+}
+
+.prose {
+  --tw-prose-body: var(--color-black);
+  --tw-prose-headings: var(--color-black);
+  --tw-prose-lead: var(--color-black);
+  --tw-prose-links: var(--color-brand-900);
+  --tw-prose-bold: var(--color-black);
+  --tw-prose-counters: var(--color-stone-800);
+  --tw-prose-bullets: var(--color-stone-800);
+  --tw-prose-hr: var(--color-brand-300);
+  --tw-prose-quotes: var(--color-brand-900);
+  --tw-prose-quote-borders: var(--color-brand-300);
+  --tw-prose-captions: var(--color-stone-800);
+  --tw-prose-code: var(--color-brand-900);
+  --tw-prose-pre-code: var(--color-brand-50);
+  --tw-prose-pre-bg: var(--color-brand-950);
+  --tw-prose-th-borders: var(--color-black);
+  --tw-prose-td-borders: var(--color-stone-500);
+}
+
+.prose :where(img):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  border-width: 2px;
+  border-color: var(--color-black);
+  border-radius: var(--radius-md);
+}
+
+@utility btn-primary {
+  @apply inline-flex
 			justify-center
 			items-center
 			gap-2
 			font-semibold
 			border-2
 			border-black
-			rounded
+			rounded-sm
 			py-3
 			px-8
 			bg-black
@@ -23,11 +110,10 @@
 			hover:-translate-y-1
 			transition
 			ease-in-out;
-  }
+}
 
-  .btn-secondary {
-    @apply
-			inline-flex
+@utility btn-secondary {
+  @apply inline-flex
 			justify-center
 			items-center
 			gap-2
@@ -41,23 +127,22 @@
 			hover:-translate-y-1
 			transition
 			ease-in-out;
-  }
+}
 
-  .link-primary {
-    @apply text-brand-500 hover:underline hover:decoration-brand-500 hover:underline-offset-4 hover:ease-in-out;
-  }
+@utility link-primary {
+  @apply text-brand-500 hover:underline hover:decoration-brand-500 hover:underline-offset-4 hover:ease-in-out;
+}
 
-  .link-secondary {
-    @apply text-brand-50 hover:text-brand-300;
-  }
+@utility link-secondary {
+  @apply text-brand-50 hover:text-brand-300;
+}
 
-  .logo-wordmark {
-    font-family: "BT Mono", ui-monospace, SFMono-Regular, monospace;
-    font-weight: 700;
-    letter-spacing: -0.08em;
-    line-height: 1;
-    white-space: nowrap;
-  }
+@utility logo-wordmark {
+  font-family: "BT Mono", ui-monospace, SFMono-Regular, monospace;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 :root {

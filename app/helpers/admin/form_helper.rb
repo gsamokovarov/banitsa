@@ -2,7 +2,7 @@ module Admin::FormHelper
   class Builder < ActionView::Helpers::FormBuilder
     FIELD_CLASSES = {
       base: [
-        "block w-full rounded-md border-0 py-1.5 shadow-sm ring-1 ring-inset focus:ring-2 focus:ring-inset",
+        "block w-full rounded-md border-0 py-1.5 shadow-xs ring-1 ring-inset focus:ring-2 focus:ring-inset",
         "sm:text-sm sm:leading-6"
       ],
       error: "text-red-900 dark:text-red-300 ring-red-300 dark:ring-red-500 placeholder:text-red-300 dark:placeholder:text-red-500 focus:ring-red-500 dark:bg-gray-800",
@@ -11,7 +11,7 @@ module Admin::FormHelper
 
     def check_box_input(method, label: method, checked_value: "1", unchecked_value: "0", **, &addendum)
       field_classes = [
-        "rounded-md border-0 p-3 text-indigo-600 shadow-sm ring-1 ring-inset focus:ring-2 focus:ring-inset",
+        "rounded-md border-0 p-3 text-indigo-600 shadow-xs ring-1 ring-inset focus:ring-2 focus:ring-inset",
         "sm:text-sm sm:leading-6",
         object_errors(method).any? ? FIELD_CLASSES[:error] : FIELD_CLASSES[:valid]
       ]
@@ -116,7 +116,7 @@ module Admin::FormHelper
 
     def file_input(method, label: method, multiple: false, include_hidden: false, **, &addendum)
       file_classes = [
-        "block w-full rounded-md p-2 text-sm text-gray-500 dark:text-gray-400 shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600",
+        "block w-full rounded-md p-2 text-sm text-gray-500 dark:text-gray-400 shadow-xs ring-1 ring-inset ring-gray-300 dark:ring-gray-600",
         "focus:ring-indigo-600 dark:bg-gray-800"
       ]
 

@@ -26,7 +26,7 @@ FROM base AS build
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y build-essential git libvips pkg-config
 
-# Install Bun for the JavaScript and CSS builds
+# Install Bun for the JavaScript build
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 
 # Install application gems

@@ -101,8 +101,6 @@ GEM
     crack (0.4.5)
       rexml
     crass (1.0.7)
-    cssbundling-rails (1.4.3)
-      railties (>= 6.0.0)
     date (3.5.1)
     debug (1.11.1)
       irb (~> 1.10)
@@ -125,6 +123,8 @@ GEM
       factory_bot (~> 6.5)
       railties (>= 6.1.0)
     ffi (1.17.4)
+    ffi (1.17.4-aarch64-linux-gnu)
+    ffi (1.17.4-x86_64-linux-gnu)
     fugit (1.14.0)
       et-orbi (~> 1.4)
       raabro (~> 1.4)
@@ -187,6 +187,10 @@ GEM
     nio4r (2.7.5)
     nokogiri (1.19.7)
       mini_portile2 (~> 2.8.2)
+      racc (~> 1.4)
+    nokogiri (1.19.7-aarch64-linux-gnu)
+      racc (~> 1.4)
+    nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
     parallel (2.3.0)
     parser (3.3.14.0)
@@ -323,10 +327,19 @@ GEM
       sprockets (>= 3.0.0)
     sqlite3 (2.9.6)
       mini_portile2 (~> 2.8.0)
+    sqlite3 (2.9.6-aarch64-linux-gnu)
+    sqlite3 (2.9.6-x86_64-linux-gnu)
     stimulus-rails (1.2.2)
       railties (>= 6.0.0)
     syntax_tree (6.1.1)
       prettier_print (>= 1.2.0)
+    tailwindcss-rails (4.7.0)
+      railties (>= 7.0.0)
+      tailwindcss-ruby (~> 4.0)
+    tailwindcss-ruby (4.3.5)
+    tailwindcss-ruby (4.3.5-aarch64-linux-gnu)
+    tailwindcss-ruby (4.3.5-arm64-darwin)
+    tailwindcss-ruby (4.3.5-x86_64-linux-gnu)
     thor (1.5.0)
     tilt (2.9.0)
     timeout (0.6.1)
@@ -361,13 +374,15 @@ GEM
     zeitwerk (2.8.2)
 
 PLATFORMS
+  aarch64-linux
+  arm64-darwin-25
   ruby
+  x86_64-linux
 
 DEPENDENCIES
   bootsnap
   capybara (>= 2.15.0)
   clockwork
-  cssbundling-rails (~> 1.2)
   debug
   dotenv-rails (~> 2.1)
   erb-formatter
@@ -392,6 +407,7 @@ DEPENDENCIES
   solid_queue
   sqlite3
   stimulus-rails (~> 1.2)
+  tailwindcss-rails (~> 4.7)
   turbo-rails (~> 1.4)
   web-console (>= 3.3.0)
   webmock
