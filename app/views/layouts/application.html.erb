@@ -52,7 +52,7 @@
     <% end %>
 
     <%= stylesheet_link_tag "tailwind", media: "all", "data-turbolinks-track": "reload" %>
-    <%= javascript_include_tag "application", "data-turbolinks-track": "reload" %>
+    <%= javascript_importmap_tags %>
   </head>
 
   <body class="antialiased bg-brand-50 h-full <%= "vibe" if Current.vibe? %>">

@@ -13,14 +13,13 @@ Before running Ruby Banitsa on your local macOS machine, you need the following 
 
 - Ruby 4.0.10
 - libvps
-- Bun
 - SQLite3
 - hivemind
 
 Install Ruby 4.0.10 with `rbenv`, `chruby` or `asdf`. Use [Homebrew](https://brew.sh) for everything else:
 
 ```
-brew install vips oven-sh/bun/bun hivemind
+brew install vips hivemind
 ```
 
 With the dependencies installed, setup the project itself with `bin/setup`.

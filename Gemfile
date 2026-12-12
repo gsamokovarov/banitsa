@@ -11,7 +11,7 @@ gem "bootsnap", require: false
 gem "clockwork"
 gem "icalendar"
 gem "image_processing", "~> 1.14"
-gem "jsbundling-rails"
+gem "importmap-rails"
 gem "puma", ">= 3.7"
 gem "rack", ">= 1.6.8"
 gem "rails"
