@@ -1,30 +1,32 @@
 <%# locals: (photos:, alt:) %>
 
 <% urls = photos.map { url_for try_variant(_1, resize_to_limit: [1400, 1400]) } %>
+<% print_classes = %w[
+  absolute inset-0 m-auto max-h-full max-w-full rounded-sm border-2 border-black bg-white p-1.5 sm:p-2.5
+  data-[slot=front]:z-20 data-[slot=front]:-rotate-1 data-[slot=front]:shadow-brutal
+  data-[slot=next]:rotate-3
+  data-[slot=previous]:z-10 data-[slot=previous]:-rotate-3
+] %>
 
-<div class="relative -mx-4 px-4 touch-manipulation select-none sm:mx-0 sm:px-0" data-controller="gallery" data-gallery-urls-value="<%= urls.to_json %>" data-action="touchstart->gallery#swipeStart touchend->gallery#swipeEnd">
+<div class="not-prose my-12 touch-manipulation select-none" data-controller="gallery" data-gallery-urls-value="<%= urls.to_json %>" data-action="touchstart->gallery#swipeStart touchend->gallery#swipeEnd">
+  <button type="button" aria-label="View the photos in full screen" class="relative isolate block w-full aspect-3/2 cursor-zoom-in" data-action="gallery#open">
+    <% [urls.first, urls.second, urls.last].first(photos.size).zip(%w[front next previous]) do |url, slot| %>
+      <%= image_tag url, alt: alt, class: print_classes, data: { gallery_target: "print", slot: slot } %>
+    <% end %>
+  </button>
+
   <% if photos.size > 1 %>
-    <link rel="preload" as="image" href="<%= urls.second %>" data-gallery-target="preload">
-    <link rel="preload" as="image" href="<%= urls.last %>" data-gallery-target="preload">
-  <% end %>
+    <div class="mt-10 flex items-center justify-center gap-6 font-mono">
+      <button type="button" aria-label="Previous photo" class="btn-secondary cursor-pointer bg-white" data-action="gallery#previous">
+        <span class="font-sans">&lt;-</span>
+      </button>
 
-  <div class="relative aspect-video overflow-hidden rounded-md border-2 border-black bg-black cursor-zoom-in" data-action="click->gallery#open">
-    <div class="pointer-events-none absolute inset-0 grid place-items-center">
-      <div class="h-10 w-10 animate-spin rounded-full border-4 border-white/20 border-t-white/80"></div>
+      <div class="min-w-20 text-center font-semibold" data-gallery-target="counter">1 / <%= photos.size %></div>
+
+      <button type="button" aria-label="Next photo" class="btn-secondary cursor-pointer bg-white" data-action="gallery#next">
+        <span class="font-sans">-&gt;</span>
+      </button>
     </div>
-    <%= image_tag urls.first, alt: alt, class: "relative h-full w-full object-contain", data: { gallery_target: "image" } %>
-  </div>
-
-  <% if photos.size > 1 %>
-    <button type="button" aria-label="Previous photo"
-      class="absolute left-6 top-1/2 -translate-y-1/2 cursor-pointer select-none rounded-full bg-white/10 focus:outline-none px-4 py-2 text-3xl font-bold leading-none text-white hover:bg-white/20 sm:left-2"
-      data-action="gallery#previous">&lsaquo;</button>
-
-    <button type="button" aria-label="Next photo"
-      class="absolute right-6 top-1/2 -translate-y-1/2 cursor-pointer select-none rounded-full bg-white/10 focus:outline-none px-4 py-2 text-3xl font-bold leading-none text-white hover:bg-white/20 sm:right-2"
-      data-action="gallery#next">&rsaquo;</button>
-
-    <div class="absolute bottom-2 right-6 select-none rounded-md bg-white/10 px-3 py-1 text-sm font-medium text-white sm:right-2" data-gallery-target="counter"></div>
   <% end %>
 
   <dialog class="fixed inset-0 m-0 h-dvh max-h-none w-dvw max-w-none items-center justify-center touch-manipulation select-none overscroll-contain bg-black/95 p-4 open:flex sm:p-8" aria-label="Photo gallery" data-gallery-target="overlay" data-action="close->gallery#closed keydown.left->gallery#previous keydown.right->gallery#next">

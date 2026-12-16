@@ -1,8 +1,11 @@
 import { Controller } from "@hotwired/stimulus"
 
+const SLOTS = ["front", "next", "previous"]
+const TURN = { duration: 600, easing: "ease-in-out" }
+
 // Connects to data-controller="gallery"
 export default class extends Controller {
-  static targets = ["image", "counter", "overlay", "preload"]
+  static targets = ["image", "counter", "overlay", "print"]
   static values = {
     urls: Array,
     interval: { type: Number, default: 5000 },
@@ -10,7 +13,8 @@ export default class extends Controller {
 
   connect() {
     this.index = 0
-    this.show(0)
+    this.prints = [...this.printTargets]
+    this.show()
     this.startTimer()
   }
 
@@ -56,12 +60,12 @@ export default class extends Controller {
   }
 
   next() {
-    this.show((this.index + 1) % this.urlsValue.length)
+    this.turn(1)
     this.startTimer()
   }
 
   previous() {
-    this.show((this.index - 1 + this.urlsValue.length) % this.urlsValue.length)
+    this.turn(-1)
     this.startTimer()
   }
 
@@ -73,20 +77,68 @@ export default class extends Controller {
     }
   }
 
-  show(index) {
-    this.index = index
-    this.imageTargets.forEach((image) => (image.src = this.urlsValue[index]))
-    this.counterTargets.forEach((counter) => {
-      counter.textContent = `${index + 1} / ${this.urlsValue.length}`
-    })
-    this.preloadNeighbors()
+  // Going forward puts the front print at the back of the pile, going backward brings it back on top.
+  turn(direction) {
+    if (this.urlsValue.length < 2) return
+
+    const poses = new Map(this.prints.map((print) => [print, this.poseOf(print)]))
+
+    if (direction > 0) this.prints.push(this.prints.shift())
+    else this.prints.unshift(this.prints.pop())
+
+    this.index = this.indexAt(direction)
+    this.show()
+    this.animateTurn(direction, poses)
   }
 
-  preloadNeighbors() {
-    const length = this.urlsValue.length
-    if (length < 2) return
+  show() {
+    const urls = [0, 1, -1].map((offset) => this.urlsValue[this.indexAt(offset)])
 
-    this.preloadTargets[0].href = this.urlsValue[(this.index + 1) % length]
-    this.preloadTargets[1].href = this.urlsValue[(this.index - 1 + length) % length]
+    this.prints.forEach((print, i) => {
+      print.dataset.slot = SLOTS[i]
+      if (print.getAttribute("src") !== urls[i]) print.src = urls[i]
+    })
+    this.imageTargets.forEach((image) => (image.src = urls[0]))
+    this.counterTargets.forEach((counter) => {
+      counter.textContent = `${this.index + 1} / ${this.urlsValue.length}`
+    })
+  }
+
+  animateTurn(direction, poses) {
+    this.prints.forEach((print) => print.getAnimations().forEach((animation) => animation.cancel()))
+
+    if (this.overlayTarget.open) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+    const forward = direction > 0
+    const turned = forward ? this.prints.at(-1) : this.prints[0]
+    const replaced = this.prints.length > 2 && (forward ? this.prints[1] : this.prints[2])
+    const [startZ, endZ] = forward ? [30, 10] : [-5, 30]
+    const aside = { translate: "-80%", rotate: "-8deg", offset: 0.5 }
+
+    this.prints.forEach((print) => {
+      if (print === turned) {
+        print.animate([
+          { ...poses.get(print), zIndex: startZ, offset: 0 },
+          { ...aside, zIndex: startZ },
+          { ...aside, zIndex: endZ },
+          { zIndex: endZ, offset: 1 },
+        ], TURN)
+      } else if (print === replaced) {
+        print.animate([{ opacity: 0, zIndex: -10, offset: 0 }, { zIndex: -10, offset: 1 }], TURN)
+      } else {
+        print.animate([{ ...poses.get(print), offset: 0 }], TURN)
+      }
+    })
+  }
+
+  poseOf(print) {
+    const { translate, rotate } = getComputedStyle(print)
+    return { translate, rotate }
+  }
+
+  indexAt(offset) {
+    const length = this.urlsValue.length
+    return (this.index + offset + length) % length
   }
 }

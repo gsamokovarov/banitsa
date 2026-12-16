@@ -83,6 +83,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     urls = JSON.parse(gallery["data-gallery-urls-value"])
     assert_equal(%w[photo-0.png photo-1.png], urls.map { File.basename(_1) })
     assert(urls.all? { _1.include?("/representations/") })
+    assert_select gallery, "img[data-gallery-target=print]", count: 2
     assert_select gallery, "dialog"
     assert_select gallery, "button[data-action='gallery#next']", count: 2
   end
@@ -94,6 +95,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     get event_path(event)
 
     assert_select "[data-controller=gallery]", count: 1
+    assert_select "img[data-gallery-target=print]", count: 1
     assert_select "button[data-action='gallery#next']", count: 0
   end
 
