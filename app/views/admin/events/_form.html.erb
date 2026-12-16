@@ -8,6 +8,7 @@
   <%= f.select_input :venue_id, Venue.order(:name).map { [_1.name, _1.id] }, label: "Venue" %>
   <%= f.text_area_input :description %>
   <%= f.file_input :ogp_image %>
+  <%= f.file_input :photos, multiple: true %>
   <%= f.text_input :online_url %>
   <%= f.text_input :facebook_url %>
   <%= f.submit %>

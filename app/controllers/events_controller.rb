@@ -1,6 +1,6 @@
 class EventsController < ApplicationController
   def show
-    @event = Event.find(params[:id])
+    @event = Event.with_attached_photos.find(params[:id])
     ::Current.vibe = @event.vibe?
 
     respond_to do |format|

@@ -69,4 +69,39 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     assert_select "meta[property='og:title']", count: 1
     assert_select "meta[name='twitter:title']", count: 1
   end
+
+  test "GET /events/:id shows the event photos in a gallery" do
+    event = create :event, :random, :published
+    2.times do |i|
+      event.photos.attach io: file_fixture("koleltse.png").open, filename: "photo-#{i}.png"
+    end
+
+    get event_path(event)
+
+    assert_response :success
+    gallery = css_select("[data-controller=gallery]").sole
+    urls = JSON.parse(gallery["data-gallery-urls-value"])
+    assert_equal(%w[photo-0.png photo-1.png], urls.map { File.basename(_1) })
+    assert(urls.all? { _1.include?("/representations/") })
+    assert_select gallery, "dialog"
+    assert_select gallery, "button[data-action='gallery#next']", count: 2
+  end
+
+  test "GET /events/:id has no gallery navigation for a single photo" do
+    event = create :event, :random, :published
+    event.photos.attach io: file_fixture("koleltse.png").open, filename: "photo.png"
+
+    get event_path(event)
+
+    assert_select "[data-controller=gallery]", count: 1
+    assert_select "button[data-action='gallery#next']", count: 0
+  end
+
+  test "GET /events/:id has no gallery without photos" do
+    event = create :event, :random, :published
+
+    get event_path(event)
+
+    assert_select "[data-controller=gallery]", count: 0
+  end
 end

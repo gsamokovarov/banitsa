@@ -161,6 +161,10 @@
       <% end %>
     <% end %>
 
+    <% if event.photos.any? %>
+      <%= render "photo_gallery", photos: event.photos, alt: "Photo from #{event.title}" %>
+    <% end %>
+
     <h2 class="flex items-center gap-2">
       <svg
         xmlns="http://www.w3.org/2000/svg"

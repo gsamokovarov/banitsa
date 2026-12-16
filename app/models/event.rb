@@ -8,6 +8,7 @@ class Event < ApplicationRecord
   has_many :companies, through: :sponsorships
 
   has_one_attached :ogp_image
+  has_many_attached :photos
 
   validates :time, presence: true
   validates :description, presence: true

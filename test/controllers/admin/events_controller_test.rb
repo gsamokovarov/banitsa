@@ -47,5 +47,24 @@ module Admin
       assert_equal Time.new(2025, 3, 19), event.reload.published_at
       assert_equal "Renamed", event.name
     end
+
+    test "PATCH /admin/events/:id uploads photos and keeps them when none are chosen" do
+      event = create :event, :impulsive
+      photos = Array.new(2) { fixture_file_upload "koleltse.png", "image/png" }
+
+      patch admin_event_path(event), headers: basic_http_auth, params: { event: { photos: } }
+
+      assert_response :found
+      assert_equal 2, event.reload.photos.count
+
+      patch admin_event_path(event), headers: basic_http_auth, params: { event: { name: "Renamed" } }
+
+      assert_equal 2, event.reload.photos.count
+
+      get admin_event_path(event), headers: basic_http_auth
+
+      assert_select "input[type=file][multiple][name='event[photos][]']"
+      assert_select "img[src*='koleltse.png']", count: 2
+    end
   end
 end

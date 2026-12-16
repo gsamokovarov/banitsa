@@ -3,6 +3,10 @@ module ApplicationHelper
     vibe ? "Vibe Banitsa" : "Ruby Banitsa"
   end
 
+  def try_variant(attachment, **)
+    attachment.variable? ? attachment.variant(**) : attachment
+  end
+
   PRIMARY_BUTTON_CLASSES = %w[
     inline-flex
     justify-center

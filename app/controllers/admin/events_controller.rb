@@ -53,7 +53,7 @@ module Admin
 
     private def event_params
       params.require(:event).permit(
-        :name, :vibe, :published, :time, :venue_id, :description, :online_url, :facebook_url, :ogp_image,
+        :name, :vibe, :published, :time, :venue_id, :description, :online_url, :facebook_url, :ogp_image, photos: [],
       )
     end
   end
