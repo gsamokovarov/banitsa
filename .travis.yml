@@ -7,7 +7,6 @@ addons:
   postgresql: "9.6"
 
 script:
-  - bundle exec yarn install
   - bundle exec rails db:setup test
 
 env:
