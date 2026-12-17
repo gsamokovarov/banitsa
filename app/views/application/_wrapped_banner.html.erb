@@ -1,0 +1,31 @@
+<%# locals: (wrapped:) %>
+<%= link_to wrapped_path, class: "group @container relative isolate block overflow-hidden rounded-md border-2 border-black bg-brand-500 text-white shadow-brutal-md transition ease-out hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[10px_10px_0_#000]" do %>
+  <div class="pointer-events-none absolute inset-y-0 -left-1/4 w-1/6 -skew-x-12 bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[900%]" aria-hidden="true"></div>
+
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-3 p-4 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-x-6 sm:py-5 md:px-8">
+    <%# The rays are anchored to the pie, so it always covers the point where they meet. %>
+    <div class="relative sm:order-2" aria-hidden="true">
+      <div class="pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square w-[220cqw] -translate-1/2 bg-[conic-gradient(#e03647,#b51c2b,#e03647,#ff5a6b,#e03647)] sm:w-[150cqw]">
+        <div class="size-full bg-[repeating-conic-gradient(rgba(255,255,255,0.1)_0_10deg,transparent_10deg_20deg)] animate-[spin_40s_linear_infinite] motion-reduce:animate-none"></div>
+      </div>
+
+      <span class="block text-5xl drop-shadow-[3px_3px_0_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110 sm:text-6xl lg:text-7xl">🥧</span>
+    </div>
+
+    <div class="min-w-0 flex-1 space-y-1.5 sm:order-1">
+      <p class="logo-wordmark text-lg [text-shadow:2px_2px_0_#000] min-[360px]:text-xl md:text-2xl lg:text-4xl">
+        Wrapped Banitsa <span class="text-x-orange"><%= wrapped.year %></span>
+      </p>
+
+      <p class="font-bold leading-snug lg:text-lg">
+        <%= pluralize wrapped.events_count, "meetup" %>.
+        <span class="whitespace-nowrap"><span class="text-lg font-black text-x-orange [text-shadow:2px_2px_0_#000] lg:text-2xl"><%= wrapped.total_kilos %> kg</span> of banitsa.</span>
+      </p>
+    </div>
+
+    <p class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border-2 border-black bg-white px-4 py-1.5 text-sm font-semibold text-black shadow-brutal transition group-hover:bg-black group-hover:text-white sm:order-3 sm:w-auto sm:justify-self-end lg:px-6 lg:py-2.5 lg:text-base">
+      Get your <%= wrapped.fortune_year %> fortune
+      <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+    </p>
+  </div>
+<% end %>

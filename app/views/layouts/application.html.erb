@@ -59,6 +59,14 @@
     <div class="flex flex-col h-full">
       <%= render "header" %>
 
+      <% if @wrapped&.events_count&.positive? %>
+        <div class="shrink-0 pt-6 sm:pt-8">
+          <%= render "container" do %>
+            <%= render "wrapped_banner", wrapped: @wrapped %>
+          <% end %>
+        </div>
+      <% end %>
+
       <div class="grow">
         <%= render "container" do %>
           <div class="lg:flex lg:items-start">
@@ -66,7 +74,7 @@
               <%= yield %>
             </main>
 
-            <%= render "sidebar", jobs: @current_jobs, wrapped: @wrapped %>
+            <%= render "sidebar", jobs: @current_jobs %>
           </div>
         <% end %>
       </div>
